@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow | Habit Tracker</title>
+    <meta name="description"
+        content="FocusFlow - Design your day, master your routine. A premium productivity and habit tracking app.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- 🚀 Premium Native-Feel Onboarding -->
+    <div id="onboarding" class="onboarding-overlay hidden">
+        <div class="ob-slider-container">
+            <div class="ob-slider-track" id="ob-track">
+
+                <!-- ── Step 1: Welcome Splash ── -->
+                <div class="ob-glass-panel" id="ob-step-splash" style="justify-content: center; min-height: 350px;">
+                    <div class="ob-choice-icon shadow-indigo" style="font-size: 3.5rem; margin-bottom: 0.5rem;">⚡</div>
+                    <h1
+                        style="font-size: 2.5rem; font-weight: 800; color: #fff; margin-bottom: 1rem; letter-spacing: -1px; text-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                        FocusFlow</h1>
+                    <h2 class="ob-heading" style="font-size: 1.5rem;">Welcome 👋</h2>
+                    <p class="ob-subtext" style="color: rgba(255, 255, 255, 0.8); margin-bottom: 1.5rem;">Let's start
+                        your day</p>
+                    <div class="splash-loader-line" style="width: 100%;">
+                        <div class="splash-loader-fill" style="width: 100%; transition: width 3s linear;"></div>
+                    </div>
+                </div>
+
+                <!-- ── Step 2: Name ── -->
+                <div class="ob-glass-panel" id="ob-step-1">
+                    <h2 class="ob-heading">What's your name?</h2>
+                    <div class="ob-input-wrapper">
+                        <input type="text" id="ob-name-input" class="ob-name-field" placeholder="Enter your name..."
+                            autocomplete="off">
+                        <p id="name-error" class="ob-error-text"></p>
+                    </div>
+                    <button class="ob-action-btn" id="ob-btn-continue">Continue <span class="arr">→</span></button>
+                    <!-- Small skip or back if needed, but not required by user -->
+                </div>
+
+                <!-- ── Step 3: Plan Choice ── -->
+                <div class="ob-glass-panel" id="ob-step-2">
+                    <h2 class="ob-heading">Hey <span id="ob-dynamic-name" class="name-highlight">there</span> 👋</h2>
+                    <p class="ob-subtext">What do you want to do today?</p>
+
+                    <div class="ob-grid-options" style="grid-template-columns: 1fr;">
+                        <button class="ob-choice-card" data-plan="routine">
+                            <span class="ob-choice-text">🔁 Daily Routine</span>
+                        </button>
+                        <button class="ob-choice-card" data-plan="daily">
+                            <span class="ob-choice-text">📋 Habit Planner</span>
+                        </button>
+                        <button class="ob-choice-card" data-plan="weekly">
+                            <span class="ob-choice-text">📅 Weekly Planner</span>
+                        </button>
+                        <button class="ob-choice-card" data-plan="monthly">
+                            <span class="ob-choice-text">🏔️ Monthly Strategy</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Animated Premium Background Orbs -->
+    <div class="premium-bg-wrapper">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+
+    <!-- 🧭 Persistent Top Brand Bar -->
+    <div class="app-top-bar" id="app-top-bar">
+        <div class="top-bar-left">
+            <span class="brand-logo">⚡</span>
+            <span class="brand-name">FocusFlow</span>
+        </div>
+        <div class="top-bar-right">
+            <button id="theme-toggle" class="theme-toggle-compact" title="Toggle Theme">
+                <span id="theme-btn-icon">🌙</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="container main-ui hidden" id="main-ui">
+
+        <!-- ==========================================
+             VIEW 1: DAILY ROUTINE PLANNER
+             ========================================== -->
+        <div id="view-routine" class="app-view">
+            <div class="view-hero hero-routine">
+                <h1>Routine Engine</h1>
+                <p>Optimize your morning flow & discipline.</p>
+            </div>
+
+            <section class="habits-container" id="routines-container" style="padding-bottom: 0;">
+                <form id="add-routine-form" class="inline-add-form" style="margin-bottom: 0;">
+                    <svg class="inline-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                    <input type="text" id="routine-input" placeholder="Add a fixed routine..." required
+                        autocomplete="off">
+                    <input type="number" id="routine-time" class="inline-time-input" placeholder="Hrs" step="0.5"
+                        min="0" max="24">
+                    <button type="submit" class="btn-inline">Add</button>
+                </form>
+
+                <!-- Fixed Daily Routines -->
+                <div id="routines-list-container" style="margin-top: 1.5rem;">
+                    <div class="list-header">
+                        <h2 style="font-size: 1.25rem;">Daily Routine</h2>
+                        <span id="routine-count" class="habit-count-badge">0</span>
+                    </div>
+                    <div class="habits-list" id="routines-list"></div>
+                    <div id="routine-empty" class="local-empty hidden">No fixed routines established.</div>
+                </div>
+
+                <!-- Daily Win Journaling -->
+                <div class="daily-win-container"
+                    style="margin-top: 1.5rem; padding: 1.5rem; background: rgba(255, 255, 255, 0.03); border-radius: var(--radius-lg); border: 1px solid rgba(255, 255, 255, 0.05);">
+                    <div class="insight-header" style="margin-bottom: 0.75rem; color: #f59e0b;">🏆 Daily Victory</div>
+                    <form id="daily-win-form" style="display: flex; gap: 0.5rem; align-items: center;">
+                        <input type="text" id="daily-win-input" placeholder="What was your win today?"
+                            style="flex: 1; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); padding: 0.6rem 1rem; color: white; border-radius: 8px;">
+                        <button type="submit" class="btn-inline"
+                            style="background: #f59e0b; color: #000; font-weight: 700;">Save</button>
+                    </form>
+                    <div id="saved-win-display" class="hidden">
+                        <div class="victory-badge">
+                            <span style="font-size: 1.5rem;">⭐</span>
+                            <div class="victory-text" id="win-text-content"></div>
+                            <button id="edit-win-btn" class="btn-edit-win" title="Edit Win">✏️</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Today's Progress Card (Migrated from Daily) -->
+            <div class="today-progress-card" style="margin-top: 1.5rem;">
+                <div class="progress-header">
+                    <div class="title-with-timer">
+                        <div class="progress-title">Today's Progress</div>
+                        <div class="time-tracker-badge" id="time-tracking-text">⏱️ 0h / 0h</div>
+                    </div>
+                    <span id="today-progress-text" class="progress-percentage">0%</span>
+                </div>
+                <div class="global-progress-bar">
+                    <div id="today-progress-fill" class="global-progress-fill" style="width: 0%"></div>
+                </div>
+
+                <div class="comparison-dashboard" id="comparison-dashboard">
+                    <div class="comp-box">
+                        <span class="comp-label">Yesterday</span>
+                        <span class="comp-value" id="comp-yesterday">--%</span>
+                    </div>
+                    <div class="comp-divider"></div>
+                    <div class="comp-box">
+                        <span class="comp-label">Today</span>
+                        <span class="comp-value text-primary" id="comp-today">0%</span>
+                    </div>
+                    <div class="comp-divider"></div>
+                    <div class="comp-box">
+                        <span class="comp-label">Difference</span>
+                        <span class="comp-value trend-neutral" id="comp-diff">
+                            <span id="trend-icon"></span>
+                            <span id="trend-value">--%</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Focus Mode Section -->
+            <section class="focus-mode-section">
+                <div class="focus-card compact-focus">
+                    <div class="focus-header-row">
+                        <div class="insight-header">🎯 Focus Mode</div>
+                        <div class="focus-settings">
+                            <input type="number" id="focus-hours-input" value="0" min="0" max="24"
+                                class="inline-time-input" title="Set focus hours">
+                            <span class="focus-label">h</span>
+                            <input type="number" id="focus-minutes-input" value="25" min="0" max="180"
+                                class="inline-time-input" title="Set focus minutes">
+                            <span class="focus-label">m</span>
+                        </div>
+                    </div>
+
+                    <div class="focus-timer-body">
+                        <div id="focus-time-display" class="time-display">00:25:00</div>
+                        <div class="focus-controls">
+                            <button id="focus-start-btn" class="focus-btn btn-play">▶ Start</button>
+                            <button id="focus-pause-btn" class="focus-btn btn-pause hidden">⏸ Pause</button>
+                            <button id="focus-reset-btn" class="focus-btn btn-focus-reset">↺ Reset</button>
+                        </div>
+                    </div>
+
+
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ==========================================
+             VIEW 2: HABIT PLANNER
+             ========================================== -->
+        <div id="view-daily" class="app-view hidden">
+            <div class="view-hero hero-habit">
+                <h1>Habit Tracker</h1>
+                <p>Build consistency, one step at a time.</p>
+            </div>
+
+            <!-- Action Area -->
+            <section class="habits-container" id="habits-top-container" style="padding-top: 1.5rem; padding-bottom: 0;">
+                <form id="add-daily-form" class="inline-add-form" style="margin-bottom: 0;">
+                    <svg class="inline-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                    <input type="text" id="daily-input" placeholder="Add today's task..." required autocomplete="off">
+                    <input type="number" id="daily-time" class="inline-time-input" placeholder="Hrs" step="0.5" min="0"
+                        max="24">
+                    <button type="submit" class="btn-inline">Add</button>
+                </form>
+            </section>
+
+            <!-- Today's Tasks -->
+            <section class="habits-container" id="normals-container"
+                style="margin-top: 1.5rem; padding-top: 0; padding-bottom: 1.5rem;">
+                <div class="list-header">
+                    <h2>Today's Habits</h2>
+                    <span id="habit-count" class="habit-count-badge">0</span>
+                </div>
+
+                <div class="habits-list" id="habits-list"></div>
+                <div id="daily-empty" class="local-empty hidden">No temporary tasks scheduled for today.</div>
+            </section>
+
+            <!-- Daily Insight -->
+            <div class="insight-card daily-insight-card" id="daily-insight-container" style="margin-top: 1.5rem;">
+                <div class="insight-header">📈 Daily Insight</div>
+                <div class="insight-message" id="daily-insight-text">Start small, build momentum 🚀</div>
+            </div>
+
+
+
+            <!-- Weekly Summary + Smart Suggestions -->
+            <div class="smart-insights-grid">
+                <div class="insight-card weekly-summary-card">
+                    <div class="insight-header">Weekly Summary</div>
+                    <div class="weekly-primary">
+                        <span class="weekly-val" id="week-avg">--%</span>
+                        <span class="weekly-label">avg completion</span>
+                    </div>
+                    <div class="weekly-secondary">
+                        Highest: <strong id="week-best-day">--</strong> (<span id="week-best-val">--%</span>)
+                    </div>
+                </div>
+                <div class="insight-card smart-suggestions-card">
+                    <div class="insight-header">Smart Suggestions</div>
+                    <ul class="suggestion-list" id="suggestion-list"></ul>
+                </div>
+
+                <!-- Habit Continuity Heatmap -->
+                <div class="insight-card heatmap-card" style="margin-top: 1.5rem; overflow: hidden;">
+                    <div class="insight-header" style="display: flex; justify-content: space-between;">
+                        Consistency Heatmap
+                        <span style="font-size: 0.7rem; opacity: 0.6;">Last 4 Weeks</span>
+                    </div>
+                    <div id="habit-heatmap" class="heatmap-grid"
+                        style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 1rem;">
+                        <!-- JS will generate 28 day boxes -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             VIEW 3: WEEKLY PLANNER (Aesthetic)
+             ========================================== -->
+        <div id="view-weekly" class="app-view hidden">
+            <div class="view-hero hero-weekly">
+                <h1>Weekly Roadmap</h1>
+                <p>Schedule your success for the Mon-Sun grind.</p>
+            </div>
+
+            <section class="habits-container" style="padding-top: 1.5rem; padding-bottom: 0;">
+                <form id="add-weekly-form" class="inline-add-form weekly-add-form" style="margin-bottom: 0;">
+                    <select id="weekly-day-select" class="weekly-select">
+                        <option value="mon">Mon</option>
+                        <option value="tue">Tue</option>
+                        <option value="wed">Wed</option>
+                        <option value="thu">Thu</option>
+                        <option value="fri">Fri</option>
+                        <option value="sat">Sat</option>
+                        <option value="sun">Sun</option>
+                    </select>
+                    <input type="text" id="weekly-input" placeholder="Add a weekly goal..." required autocomplete="off">
+                    <button type="submit" class="btn-inline">Add</button>
+                </form>
+            </section>
+
+            <div class="weekly-aesthetic-header"
+                style="display: flex; justify-content: space-between; align-items: center; text-align: left; margin-top: 1.5rem;">
+                <h2 style="margin: 0;">Your Week at a Glance</h2>
+                <button id="weekly-alarm-btn" class="alarm-status-btn">
+                    <span class="alarm-icon">🔔</span>
+                    <span class="alarm-text">Alarm</span>
+                    <span id="alarm-badge" class="alarm-badge hidden">0</span>
+                </button>
+            </div>
+
+            <div class="weekly-aesthetic-grid" id="weekly-grid">
+                <!-- Javascript will inject Mon-Sun cards here based on data -->
+            </div>
+        </div>
+
+        <!-- ==========================================
+             VIEW 4: MONTHLY PLANNER (Aesthetic)
+             ========================================== -->
+        <div id="view-monthly" class="app-view hidden">
+            <div class="view-hero hero-monthly">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+                    <div>
+                        <h1 id="dynamic-month-title">✨ Monthly Strategy</h1>
+                        <p>Big picture thinking & long-term goals.</p>
+                    </div>
+                    <div class="month-selector-wrapper">
+                        <select id="monthly-month-select" class="premium-select">
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly Progress Card -->
+            <div class="today-progress-card monthly-progress-card" style="margin-top: 1.5rem;">
+                <div class="progress-header">
+                    <div class="progress-title">Monthly Progress</div>
+                    <span id="monthly-progress-text" class="progress-percentage">0%</span>
+                </div>
+                <div class="global-progress-bar">
+                    <div class="global-progress-fill" id="monthly-progress-fill"
+                        style="width: 0%; height: 100%; border-radius: 4px; transition: width 0.6s ease; background: #8b5cf6;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Area -->
+            <section class="habits-container" style="padding-top: 1.5rem; padding-bottom: 0;">
+                <form id="add-monthly-form" class="inline-add-form weekly-add-form"
+                    style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 0;">
+                    <div class="category-selector" id="category-selector"
+                        style="display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.25rem;">
+                        <button type="button" class="category-chip active" data-cat="💼 Work">💼 Work</button>
+                        <button type="button" class="category-chip" data-cat="❤️ Health">❤️ Health</button>
+                        <button type="button" class="category-chip" data-cat="🚀 Life">🚀 Life</button>
+                        <button type="button" class="category-chip" data-cat="💰 Finance">💰 Finance</button>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; width: 100%;">
+                        <input type="text" id="monthly-input" placeholder="Define a massive goal..." required
+                            autocomplete="off" style="flex: 1;">
+                        <button type="button" id="monthly-highlight-btn" class="btn-icon-toggle"
+                            title="Highlight as priority">
+                            <span class="icon">🖍️</span>
+                        </button>
+                        <button type="submit" class="btn-inline" style="padding: 0 1.5rem;">Add</button>
+                    </div>
+                </form>
+            </section>
+
+            <div id="monthly-grid" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem;">
+                <!-- Javascript will inject massive monthly goal cards here -->
+            </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="danger-zone">
+            <button id="factory-reset-btn" class="btn-danger-outline">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6h18"></path>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                Reset All Data
+            </button>
+        </div>
+
+    </div>
+
+    <!-- BOTTOM TAB NAVIGATION -->
+    <nav class="bottom-nav hidden" id="bottom-nav">
+        <button class="nav-item active" data-target="routine">
+            <span class="nav-icon">🔁</span>
+            <span class="nav-label">Routine</span>
+        </button>
+        <button class="nav-item" data-target="daily">
+            <span class="nav-icon">📋</span>
+            <span class="nav-label">Habit</span>
+        </button>
+        <button class="nav-item" data-target="weekly">
+            <span class="nav-icon">📅</span>
+            <span class="nav-label">Weekly</span>
+        </button>
+        <button class="nav-item" data-target="monthly">
+            <span class="nav-icon">🏔️</span>
+            <span class="nav-label">Monthly</span>
+        </button>
+    </nav>
+
+    <!-- Premium Confirmation Modal -->
+    <div id="custom-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-icon-container">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+                <h3 id="modal-title">Confirm Session</h3>
+            </div>
+            <p id="modal-message">Set Focus mode timer to this duration?</p>
+            <div class="modal-actions">
+                <button id="modal-cancel-btn" class="modal-btn btn-secondary">Keep Planning</button>
+                <button id="modal-confirm-btn" class="modal-btn btn-primary-modal">Start Focus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ALARM SETTINGS MODAL -->
+    <div id="alarm-settings-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-icon-container shadow-indigo">🔔</div>
+                <h3>Set Weekly Alarms</h3>
+            </div>
+
+            <div class="alarm-controls" style="margin-bottom: 1.5rem; text-align: left;">
+                <label style="display: block; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-muted);">Pick
+                    Time</label>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="time" id="alarm-time-input" class="inline-time-input"
+                        style="flex: 1; padding: 0.75rem;">
+                    <button id="add-alarm-btn" class="btn-primary-modal" style="width: auto;">Add</button>
+                </div>
+            </div>
+
+            <div class="active-alarms-list" id="active-alarms-list"
+                style="text-align: left; max-height: 150px; overflow-y: auto; margin-bottom: 1.5rem;">
+                <!-- JS will inject alarms here -->
+            </div>
+
+            <div class="modal-actions" style="margin-top: auto;">
+                <button id="close-alarm-modal-btn" class="modal-btn btn-secondary" style="width: 100%;">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ALARM RINGING AGGRESSIVE OVERLAY -->
+    <div id="alarm-ringing-overlay" class="modal-overlay hidden" style="z-index: 99999; background: rgba(0,0,0,0.9);">
+        <div class="alarm-ring-container strobe-effect">
+            <div style="font-size: 5rem; margin-bottom: 1rem; animation: shake 0.5s infinite;">⏰</div>
+            <h1 style="color: white; font-size: 3rem; margin-bottom: 2rem; font-weight: 800;">ALARM!</h1>
+            <button id="stop-alarm-btn" class="btn-primary"
+                style="background: #ef4444; font-size: 1.5rem; padding: 1rem 3rem; border-radius: 99px;">STOP
+                OFF</button>
+        </div>
+    </div>
+
+    <!-- ✨ FOCUS COMPLETION SUCCESS OVERLAY -->
+    <div id="focus-success-overlay" class="modal-overlay hidden"
+        style="z-index: 100000; background: radial-gradient(circle at center, rgba(124, 58, 237, 0.95), rgba(30, 27, 75, 0.98));">
+        <div class="success-banner-container">
+            <div class="victory-icon">🏆</div>
+            <h1 class="success-title">YAY! COMPLETED</h1>
+            <p class="success-subtitle">You've mastered this focus session. Your discipline is growing! ✨</p>
+            <div class="success-confetti">🎉 🎊 ✨ 🎈 🥳</div>
+            <button id="dismiss-success-btn" class="btn-primary-modal"
+                style="width: auto; padding: 1rem 3rem; margin-top: 2rem;">Return to Planning</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
